@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nymphe Chile · Navidad 2026</title>
+<meta name="claude:search" content="Página de Nymphe Chile con portada web, saludo navideño y un catálogo tipo revista de Navidad 2026 que se hojea pasando páginas como un libro: doble página en computador y una página con deslizar en celular. Muestra lentes de sol, billeteras, tarjeteros, tiritas de anteojos, bananos y carteras con foto, descripción y un botón para pedir por WhatsApp. Estilo crema, verde pino y dorado. Flipbook, lookbook, catálogo de regalos.">
+<link rel="icon" href="img/hada-icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500;1,600&family=Playfair+Display:ital,wght@0,700;0,800;1,600;1,700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festivo y cálido, como el catálogo navideño impreso del negocio.
+   IDEA: revista que se hojea; tapas rojas con guirnalda de luces, hojas crema con franja roja arriba y verde abajo.
+   PICTURE: la portada roja con luces, logo y tira de productos.
+   COLOUR and TYPE: rojo navidad #8e1626, verde #1d4a35, dorado #d9b66a, crema; Lora + Jost.
+   LAYOUT: la revista centrada sobre un escritorio verde oscuro; barra de navegación abajo. */
+:root{color-scheme:dark;--desk:#0d2219;--pine:#17392c;--pine2:#1f4a3a;--green:#1d4a35;--green2:#245a41;--redt:#9b1b2e;--cream:#f4ede3;--paper:#f7f1e8;--gold:#b8913f;--gold2:#d9b66a;--ink:#2a2622;--soft:#6b6259;--W:400px;--H:640px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+.stage{height:calc(100svh - 64px - 72px - 56px);min-height:520px;display:grid;place-items:center;position:relative;overflow:hidden}
+.wrap{position:relative;transition:transform .6s ease}
+.book{margin:0 auto}
+.page{background:var(--paper)}
+.page .pg{position:absolute;left:0;top:0;width:var(--W);height:var(--H);transform:scale(var(--k,1));transform-origin:0 0;box-shadow:none}
+/* página */
+.pg{position:absolute;inset:0;background:var(--paper);color:var(--ink);overflow:hidden}
+.pg.side-r::after,.pg.side-l::after{content:"";position:absolute;top:0;bottom:0;width:30px;pointer-events:none;z-index:8}
+.pg.side-r::after{left:0;background:linear-gradient(90deg,rgba(60,20,20,.2),rgba(60,20,20,0))}
+.pg.side-l::after{right:0;background:linear-gradient(270deg,rgba(60,20,20,.2),rgba(60,20,20,0))}
+.single .pg.side-l::after{display:none}
+.serif{font-family:Lora,Georgia,serif}
+.red{background:radial-gradient(ellipse at 50% 40%,#b0233a 0%,#8e1626 55%,#6c0f1c 100%);color:var(--cream)}
+.red::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.6px);background-size:31px 37px;pointer-events:none}
+.red .frame{position:absolute;inset:14px;border:1.5px solid rgba(217,182,106,.75);pointer-events:none}
+.lights{position:absolute;left:0;right:0;top:34px;width:100%;height:46px}
+.greenfoot{position:absolute;left:0;right:0;bottom:0;height:34px;background:var(--green);border-top:3px solid var(--gold)}
+/* portada */
+.cover{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:70px 34px 0}
+.hadacover{width:124px;height:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.25))}
+.sign{font-family:Lora,Georgia,serif;font-style:italic;color:var(--redt)}
+.logobox img{height:124px;width:auto;display:block}
+.cover h1{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:48px;line-height:1.02;margin:12px 0 4px;color:#fbf3e3;text-wrap:balance}
+.cover h1 em{font-weight:500;display:block}
+.year{font-family:Lora,Georgia,serif;color:var(--gold2);font-size:22px;letter-spacing:.5em;margin:2px 0 8px;padding-left:.5em}
+.cats{font-size:13.5px;line-height:1.45;color:rgba(251,243,227,.9);margin:0}
+.strip{margin-top:auto;margin-bottom:44px;width:100%;background:var(--paper);border-radius:16px;box-shadow:0 0 0 2px var(--gold2);display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px}
+.strip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+/* hojas interiores */
+.band{position:relative;height:60px;background:linear-gradient(180deg,#a51d31,#871426);border-bottom:3px solid var(--gold);display:flex;align-items:center;padding:0 24px}
+.band h2{margin:0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;font-size:22px;letter-spacing:0;color:#fbf3e3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:255px}
+.band svg{position:absolute;right:14px;top:0;width:92px;height:56px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:30px;background:var(--green);border-top:3px solid var(--gold);color:rgba(244,237,227,.85);font-size:11.5px;display:flex;align-items:center;justify-content:center}
+.body{position:absolute;top:63px;bottom:30px;left:0;right:0;padding:14px 16px;display:flex;flex-direction:column;gap:12px;background:#fbf6ee}
+.card{flex:1;background:#fff;border:0;border-radius:14px;box-shadow:0 6px 18px rgba(94,12,24,.10),0 0 0 1px rgba(184,145,63,.3);padding:12px;display:grid;grid-template-columns:168px minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:12px;row-gap:8px}
+.card .ph{grid-row:1/3;width:168px;height:168px;border-radius:10px;overflow:hidden;background:#f4ede3}
+.card .no{margin:0;font-size:12px;color:var(--gold);font-weight:500}
+.card h3{margin:2px 0 4px;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:17.5px;line-height:1.2;color:var(--redt);text-wrap:balance}
+.card .d{margin:0;font-size:13.5px;line-height:1.38;color:#4a433c}
+.card .buy{grid-column:1/3;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.more{flex:1;border:1.5px dashed rgba(184,145,63,.6);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--soft);font-size:14px;padding:18px}
+.more b{font-family:Lora,Georgia,serif;font-size:20px;color:var(--redt);font-weight:600;margin-bottom:4px}
+.zi{width:30px;height:30px;right:6px;bottom:6px}
+.price{font-family:Lora,Georgia,serif;font-size:20px;font-weight:600;color:var(--green);white-space:nowrap}
+.price.soon{font-family:Jost,sans-serif;font-size:13.5px;font-weight:500;color:var(--green);border:1px solid var(--green);border-radius:99px;padding:5px 12px}
+.want{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:var(--green);color:var(--cream);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
+.want:hover{background:var(--green2)}
+.want:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.want svg{width:18px;height:18px}
+.txt{padding:18px 30px 10px;display:flex;flex-direction:column;height:100%}
+.txt h3{font-family:Lora,Georgia,serif;font-weight:600;font-size:27px;line-height:1.12;margin:0 0 14px;text-wrap:balance;color:var(--redt)}
+.txt p{margin:0 0 11px;font-size:15.5px}
+.logoc{width:180px;height:auto;margin:6px 0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.tags span{border:1px solid rgba(184,145,63,.7);border-radius:99px;padding:4px 12px;font-size:13px;color:var(--green)}
+.ig{margin-top:auto;font-size:15px;color:var(--green)}
+.ig b{font-weight:500}
+.toc{list-style:none;padding:0;margin:0}
+.toc button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:8px;width:100%;padding:5px 0;font-size:15.5px;border-bottom:1px dotted rgba(184,145,63,.7);color:var(--ink)}
+.toc button:hover{color:var(--redt)}
+.toc button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.toc .dots{flex:1}
+.toc .n{font-size:14px;color:var(--soft);white-space:nowrap}
+.how{margin-top:auto;background:#fff;border:1.5px solid var(--gold2);border-radius:6px;padding:10px 14px;font-size:13.5px;line-height:1.4}
+.how b{color:var(--green);font-weight:500}
+/* final */
+.end{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:110px 30px 0}
+.end h2{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;font-size:46px;margin:0 0 8px;color:#fbf3e3}
+.end .sub{color:var(--gold2);margin:0 0 28px;font-size:15px}
+.contact{background:var(--paper);color:var(--ink);border-radius:18px;box-shadow:0 0 0 2px var(--gold2);padding:22px 20px;width:100%}
+.contact h3{font-family:Lora,Georgia,serif;color:var(--redt);font-size:22px;margin:0 0 10px}
+.contact p{margin:0 0 6px;font-size:15px}
+.contact .want{margin-top:12px}
+.icon{width:150px;height:150px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.brandname{font-family:Lora,Georgia,serif;letter-spacing:.3em;color:var(--gold2);margin:18px 0 6px;font-size:15px}
+.ph{display:block;position:relative;border:0;padding:0;cursor:zoom-in;font:inherit}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.zi{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(247,241,232,.92);color:var(--pine);display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.zi svg{width:18px;height:18px}
+.ph *,.want *,.toc button *{pointer-events:none}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,20,15,.94);touch-action:none;overflow:hidden;display:grid;place-items:center}
+.lb[hidden]{display:none}
+.lb img{max-width:96vw;max-height:82vh;transform-origin:50% 50%;will-change:transform;user-select:none;-webkit-user-drag:none;border-radius:4px}
+.lbx{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(217,182,106,.6);background:rgba(13,34,25,.8);color:var(--cream);font:400 28px/1 Jost,sans-serif;cursor:pointer;z-index:2}
+.lbx:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.lbc{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));margin:0;text-align:center;font-size:14px;color:rgba(244,237,227,.85);padding:0 16px;pointer-events:none}
+/* barra */
+.bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));flex-wrap:wrap}
+.bar button{min-height:44px;min-width:44px;border-radius:99px;border:1px solid rgba(217,182,106,.5);background:rgba(255,255,255,.04);color:var(--cream);font:500 15px Jost,sans-serif;padding:0 16px;cursor:pointer}
+.bar button:hover:not(:disabled){background:rgba(217,182,106,.16)}
+.bar button:disabled{opacity:.35;cursor:default}
+.bar button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.count{min-width:110px;text-align:center;font-size:14px;color:rgba(244,237,227,.8);white-space:nowrap}
+.hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(13,34,25,.85);border:1px solid rgba(217,182,106,.4);padding:6px 14px;border-radius:99px;font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .6s;z-index:20}
+/* web */
+.top{position:sticky;top:0;z-index:40;height:64px;display:flex;align-items:center;gap:16px;padding:0 max(4vw,14px);background:rgba(251,246,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(184,145,63,.35)}
+.top img{height:54px;width:auto;display:block}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+.top nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 10px;border-radius:99px}
+.top nav a:hover{color:var(--redt)}
+.top nav a.cta{background:var(--redt);color:#fff;padding:10px 16px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 30% 30%,#b8243c 0%,#8e1626 50%,#5e0c18 100%);color:#fbf3e3;padding:clamp(70px,9vw,120px) max(5vw,16px) clamp(56px,7vw,96px)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.6px);background-size:34px 40px}
+.hero .lights{top:6px;height:40px}
+.hgrid{position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+.kick{display:inline-flex;align-items:center;gap:10px;color:var(--gold2);font-size:15px;margin:0 0 14px}
+.kick img{width:64px;height:auto}
+.hero h1{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:clamp(40px,6.4vw,76px);line-height:1.02;margin:0 0 18px;text-wrap:balance}
+.hero h1 em{font-style:italic;font-weight:700;color:var(--gold2)}
+.hero p{max-width:540px;font-size:17px;margin:0 0 14px;color:rgba(251,243,227,.92)}
+.hero .greet{border-left:3px solid var(--gold2);padding:4px 0 4px 14px;font-family:Lora,Georgia,serif;font-style:italic;font-size:18px;color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;text-decoration:none;font-weight:500;font-size:16px}
+.btn.gold{background:var(--gold2);color:#2a1606}
+.btn.line{border:1.5px solid rgba(251,243,227,.7);color:#fbf3e3}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,.top a:focus-visible,.chips button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.fan{position:relative;height:clamp(320px,38vw,470px)}
+.fan figure{position:absolute;margin:0;width:56%;background:#fff;padding:10px 10px 14px;border-radius:6px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.fan figure img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:3px}
+.fan figcaption{font-family:Lora,Georgia,serif;color:var(--redt);font-size:14px;margin-top:8px;text-align:center}
+.fan .f1{left:0;top:12%;transform:rotate(-9deg)}
+.fan .f2{right:0;top:2%;transform:rotate(7deg)}
+.fan .f3{left:24%;top:30%;transform:rotate(-1deg);z-index:2}
+.hada{position:absolute;right:-30px;bottom:-40px;width:180px;opacity:.18;pointer-events:none}
+.secs{padding:clamp(30px,4vw,48px) max(5vw,16px);background:var(--paper)}
+.secs .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.secs h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(26px,3vw,34px);margin:0;color:var(--redt);flex:1 1 260px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{min-height:44px;border:1.5px solid rgba(155,27,46,.35);background:#fff;color:var(--ink);border-radius:99px;padding:0 16px;font:500 15px Jost,sans-serif;cursor:pointer}
+.chips button:hover{border-color:var(--redt);color:var(--redt)}
+.chips small{color:var(--soft);font-weight:400;margin-left:4px}
+.cat{background:radial-gradient(ellipse at 50% 20%,#1f4a3a 0%,#0d2219 75%);color:var(--cream)}
+.cat .bar{padding-bottom:calc(68px + env(safe-area-inset-bottom))} /* deja libre la esquina inferior derecha (sello de Netlify) */
+.foot2{background:#5e0c18;color:rgba(251,243,227,.85);padding:34px max(5vw,16px);font-size:15px}
+.foot2 .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.foot2 img{width:64px;height:64px}
+.foot2 a{color:#fbf3e3}
+.foot2 .r{margin-left:auto;font-size:13px;opacity:.75}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}.fan{height:300px;max-width:440px;width:100%;margin:6px auto 0}.top nav a:not(.cta){display:none}}
+@media(max-width:600px){.stage{height:calc(100svh - 64px - 70px - 56px)}.hero p{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.book{transition:none}}
+
+@media(min-width:900px){.stage{height:calc(100svh - 64px - 62px);min-height:480px}.cat .bar{padding:8px 12px 10px}.cat .bar button{min-height:40px}}
+
+/* stock */
+.stk{position:absolute;left:8px;top:8px;z-index:2;background:var(--redt);color:#fff;font:500 12px/1 Jost,sans-serif;padding:6px 10px;border-radius:99px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.stk.few{background:var(--gold2);color:#2a1606}
+.card.sold .ph img{filter:grayscale(1);opacity:.5}
+.card.sold .ph{cursor:default}
+.sello{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg);z-index:2;border:3px solid var(--redt);color:var(--redt);background:rgba(255,255,255,.85);font:700 22px/1 "Playfair Display",Georgia,serif;letter-spacing:.12em;padding:8px 14px;border-radius:6px}
+.card.sold .price{text-decoration:line-through;color:var(--soft)}
+.want.off{background:#d9d2c7;color:#5b544c;cursor:default}
+/* cómo comprar */
+.buyhow{background:var(--paper);padding:clamp(44px,6vw,80px) max(5vw,16px)}
+.buyhow .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:start}
+.buyhow h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,3.6vw,44px);line-height:1.05;margin:0 0 10px;color:var(--redt)}
+.buyhow .lead{margin:0 0 26px;font-size:17px;color:var(--soft);max-width:560px}
+.buyhow .lead b{color:var(--redt);font-weight:500}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.steps li{background:#fff;border-radius:14px;padding:18px 18px 16px;box-shadow:0 6px 18px rgba(94,12,24,.08),0 0 0 1px rgba(184,145,63,.3)}
+.steps .n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;font:600 17px Lora,Georgia,serif;margin-bottom:10px}
+.steps h3{margin:0 0 4px;font-family:Lora,Georgia,serif;font-size:19px;color:var(--ink)}
+.steps p{margin:0;font-size:15px;line-height:1.45;color:#4a433c}
+.bank{position:relative;background:var(--green);color:var(--cream);border-radius:18px;padding:24px 24px 20px;box-shadow:0 0 0 2px var(--gold2),0 18px 40px rgba(13,34,25,.25)}
+.bank h3{margin:0 0 14px;font-family:"Playfair Display",Georgia,serif;font-size:24px;color:#fff}
+.bank .ej{position:absolute;top:-12px;right:18px;background:var(--gold2);color:#2a1606;font-size:13px;font-weight:500;padding:4px 12px;border-radius:99px}
+.bank dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:15.5px}
+.bank dt{color:rgba(244,237,227,.7)}
+.bank dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.bank .wa{margin:0;font-size:16px}
+.bank button{margin-top:18px;min-height:44px;border-radius:99px;border:1.5px solid var(--gold2);background:transparent;color:#fff;font:500 15px Jost,sans-serif;padding:0 20px;cursor:pointer}
+.bank button:hover{background:rgba(217,182,106,.18)}
+.bank button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.bank .note{margin:14px 0 0;font-size:14px;color:rgba(244,237,227,.8);border-top:1px solid rgba(217,182,106,.35);padding-top:12px}
+@media(max-width:820px){.buyhow .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* flechas grandes a los costados */
+.side{position:absolute;top:50%;transform:translateY(-50%);z-index:25;width:64px;height:64px;border-radius:50%;border:2px solid var(--gold2);background:rgba(155,27,46,.92);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);padding:0}
+.side svg{width:32px;height:32px}
+.side:hover:not(:disabled){background:#b8243c}
+.side:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.side:disabled{opacity:0;pointer-events:none}
+.sprev{left:max(12px,2vw)}.snext{right:max(12px,2vw)}
+@media(max-width:760px){.side{width:48px;height:48px;opacity:.9}.side svg{width:26px;height:26px}.sprev{left:4px}.snext{right:4px}}
+</style>
+</head>
+<body>
+<header class="top"><a href="#inicio" aria-label="Nymphe Chile, inicio"><img src="img/hada-h.png" alt="Nymphe Chile"></a><nav aria-label="Secciones"><a href="#catalogo">Catálogo</a><a href="#comprar">Cómo comprar</a><a href="https://www.instagram.com/nymphe_chile/" target="_blank" rel="noopener">Instagram</a><a class="cta" href="https://wa.me/56964246901" target="_blank" rel="noopener">WhatsApp</a></nav></header>
+<section class="hero" id="inicio"><svg class="lights" id="heroLights" aria-hidden="true"></svg>
+<div class="hgrid"><div>
+<p class="kick">Catálogo Navideño 2026</p>
+<h1>Regalos con estilo para esta <em>Navidad</em></h1>
+<p>Para estas fiestas reunimos una selección de regalos con estilo: lentes de sol, billeteras, carteras, cinturones, sombreros, perfumería, artículos de playa y más.</p>
+<p class="greet">¡Feliz Navidad! Gracias por acompañarnos este año. Te deseamos unas fiestas llenas de cariño y buenos regalos.</p>
+<div class="btns"><a class="btn gold" href="#catalogo">Ver catálogo</a><a class="btn line" href="https://www.instagram.com/nymphe_chile/" target="_blank" rel="noopener">Instagram @nymphe_chile</a><a class="btn line" href="https://www.instagram.com/nymphe_navidad/" target="_blank" rel="noopener">Instagram @nymphe_navidad</a></div>
+</div>
+<div class="fan" aria-hidden="true"><figure class="f1"><img src="img/05.jpg" alt=""></figure><figure class="f2"><img src="img/16.jpg" alt=""></figure><figure class="f3"><img src="img/37.jpg" alt=""><figcaption>Cartera de fiesta animal print</figcaption></figure></div>
+</div><img class="hada" src="img/hada-blanco.png" alt=""></section>
+<section class="secs" aria-label="Secciones del catálogo"><div class="in"><h2>Elige qué regalar</h2><div class="chips" id="chips"></div></div></section>
+<section class="cat" id="catalogo" aria-label="Catálogo navideño">
+<div class="stage" id="stage"><button type="button" class="side sprev" id="sprev" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="side snext" id="snext" aria-label="Página siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="wrap" id="wrap"><div class="book" id="book"></div></div><div class="hint" id="hint">Usa las flechas rojas para pasar la hoja · toca una foto para agrandarla</div></div>
+<nav class="bar" aria-label="Navegación del catálogo">
+<button id="toIndex" type="button">Índice</button>
+<button id="prev" type="button" aria-label="Página anterior">‹</button>
+<span class="count" id="count" aria-live="polite"></span>
+<button id="next" type="button" aria-label="Página siguiente">›</button>
+</nav>
+</section>
+<section class="buyhow" id="comprar" aria-labelledby="comprarT"><div class="in"><div>
+<h2 id="comprarT">Cómo comprar</h2>
+<p class="lead">Son <b>unidades limitadas</b> y muchos productos son únicos, por eso confirmamos cada pedido por WhatsApp antes de que pagues.</p>
+<ol class="steps">
+<li><span class="n">1</span><h3>Elige tu regalo</h3><p>Toca <b>Lo quiero</b> en el producto. Se abre WhatsApp con su número ya escrito.</p></li>
+<li><span class="n">2</span><h3>Te confirmamos</h3><p>Te respondemos si está disponible y el total, con la entrega o el envío.</p></li>
+<li><span class="n">3</span><h3>Transfiere</h3><p>Paga por transferencia a nuestra cuenta. Los datos están en el recuadro verde.</p></li>
+<li><span class="n">4</span><h3>Envía el comprobante</h3><p>Mándanos la foto del comprobante por WhatsApp y te reservamos el producto.</p></li>
+</ol></div>
+<div class="bank" id="bank"></div>
+</div></section>
+<footer class="foot2"><div class="in"><img src="img/hada-icono.png" alt=""><div><b>Nymphe Chile</b><br>Instagram <a href="https://www.instagram.com/nymphe_chile/" target="_blank" rel="noopener">@nymphe_chile</a> · <a href="https://www.instagram.com/nymphe_navidad/" target="_blank" rel="noopener">@nymphe_navidad</a> · WhatsApp <a href="https://wa.me/56981534645" target="_blank" rel="noopener">+56 9 8153 4645</a> · <a href="https://wa.me/56964246901" target="_blank" rel="noopener">+56 9 6424 6901</a></div><div class="r">Catálogo Navideño 2026</div></div></footer>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada"><img id="lbi" alt=""><button type="button" class="lbx" id="lbx" aria-label="Cerrar foto">×</button><p class="lbc" id="lbc"></p></div>
+
+<script src="js/page-flip.browser.js"></script>
+<script>
+{
+/* ======= DATOS: para actualizar, edita solo esta parte =======
+   Precio: escribe el número sin puntos (ej. 12990). Vacío "" muestra "Precio pronto". */
+const WHATSAPP = "56964246901";
+/* Aviso a un segundo WhatsApp cuando alguien toca "Lo quiero" (CallMeBot).
+   Deja AVISO_TEL vacío "" para apagarlo. AVISO_TEL: número con código de país, sin +. */
+const AVISO_TEL = "56981534645";
+const AVISO_KEY = "";
+/* Aviso alternativo gratis por notificación del celular (app "ntfy"): nombre del canal. Vacío "" = apagado. */
+const AVISO_NTFY = "nymphe-avisos-c54d820f9c84";
+/* Estadísticas gratis (GoatCounter): escribe aquí el código de tu cuenta, ej. "nymphe-chile". Vacío "" = apagado. */
+const GOATCOUNTER = "nymphe-chile";
+/* Datos para transferir. MOSTRAR_DATOS = false: la web dice que los datos se envían por WhatsApp.
+   EJEMPLO = true muestra la etiqueta "Datos de ejemplo" (cámbialo a false con los datos reales). */
+const MOSTRAR_DATOS = true;
+const EJEMPLO = false;
+const TRANSFERENCIA = {
+ "Banco":"Banco Falabella",
+ "Tipo de cuenta":"Cuenta Corriente",
+ "N° de cuenta":"1-014-012352-6",
+ "Nombre":"Paola Lorena Flores",
+ "RUT":"12.571.373-4",
+ "Correo":"pflorevalenzuela@yahoo.com"
+};
+/* STOCK: 5º dato de cada producto = unidades que quedan.
+   0 = Vendido (foto en gris y sin botón) · 1 = "Última unidad" · 2 o 3 = "Pocas unidades" · vacío o más = sin etiqueta. */
+if(GOATCOUNTER){const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter="https://"+GOATCOUNTER+".goatcounter.com/count";document.head.appendChild(g)}
+const SECCIONES = [
+ {titulo:"Lentes de sol", intro:"Marcos clásicos, carey y ojo de gato, con protección UV400.", productos:[
+  ["01","Lentes de sol BOBS Eyewear","Marco negro brillante de estilo clásico, protección UV400. Incluye caja BOBS.","12000"],
+  ["02","Lentes de sol BOBS Nauru","Marco metálico negro, cristales oscuros, protección UV400. Incluye caja BOBS.","12000"],
+  ["03","Lentes de sol iD London redondos espejados","Marco carey claro y cristales espejados verde-azulados, protección UV400. Con estuche.","10000"],
+  ["04","Lentes de sol iD London cuadrados","Marco gris translúcido mate, protección UV400. Con estuche.","12000"],
+  ["05","Lentes de sol iD London Mila","Marco animal print con detalles dorados, cristales café, protección UV400.","12000"],
+  ["06","Lentes de sol iD London Paz","Marco redondo carey, protección UV400. Con funda.","10000","0"],
+  ["07","Lentes de sol cat-eye burdeo","Marco estilo ojo de gato color burdeo, cristales degradados.","10000"],
+  ["08","Lentes de sol iD London Sofía","Redondos, marco carey con puente metálico dorado, cristales café, protección UV400.","10000"],
+  ["09","Lentes de sol cat-eye Montini","Marco negro estilo ojo de gato con piedras brillantes.","10000"],
+  ["10","Lentes de sol iD London Amelia","Marco redondo carey, cristales café, protección UV400. Con funda.","10000"],
+  ["11","Lentes de sol cuadrados carey claro","Marco grueso carey claro, protección UV400.","12000"]]},
+ {titulo:"Billeteras y tarjeteros", intro:"Cortas, largas y tarjeteros, con texturas y estampados.", productos:[
+  ["12","Billetera negra con hebilla","Gamuza y charol negro, hebilla metálica y cierre de cremallera.","10000"],
+  ["13","Billetera Humana verde","Efecto cocodrilo verde, tachas y letra H dorada.","10000"],
+  ["14","Billetera negra corazón","Charol y cuero sintético negro con corazón texturado, cierre de cremallera.","10000"],
+  ["15","Billetera iD London serpiente roja","Estampado serpiente rojo y negro, cierre de cremallera.","10000"],
+  ["16","Billetera larga dorada","Dorado metalizado con franja negra y tachas doradas, cierre de cremallera.","13000"],
+  ["17","Billetera larga burdeo","Efecto serpiente burdeo, tachas plateadas y colibrí metálico.","13000"],
+  ["18","Billetera larga negra texturada","Negra combinada con franja texturada, cierre de cremallera.","13000"],
+  ["19","Billetera Humana mezclilla","Tela tipo mezclilla brillante con broche café.","10000"],
+  ["20","Billetera larga iD London floral","Estampado floral con detalle rojo, cierre de cremallera.","13000"],
+  ["21","Billetera larga negra con calavera","Negra con tachas bronce y calavera metálica.","13000"],
+  ["22","Billetera Gorillaz by BOBS camuflada","Estampado camuflado verde.","8000"],
+  ["23","Tarjetero Gorillaz by BOBS camel","Tela color camel con cierre y logo Gorillaz.","8000"],
+  ["24","Tarjetero café con franja rosa","Cuero sintético café texturado con franja rosa metalizada y letra H.","8000"],
+  ["25","Tarjetero plateado acolchado","Plateado metalizado con costuras diagonales y letra H.","6000"]]},
+ {titulo:"Accesorios para lentes", intro:"Tiritas y cadenas para llevar los lentes siempre a mano.", productos:[
+  ["26","Tiritas de anteojos + estuche floral","iD Accesorios: cadena para anteojos con estuche estampado floral.","8000"],
+  ["27","Tiritas de anteojos + estuche estrellas","iD Accesorios: cadena con estrellas y estuche estampado de estrellas.","8000"],
+  ["28","Tirita porta anteojos Humana de piedras","Piedras naturales en tono lila.","8000"],
+  ["29","Tirita porta anteojos Humana de mostacillas","Mostacillas de diseño étnico en tonos azules.","8000"],
+  ["30","Tirita porta anteojos Humana piedras blancas","Piedras semipreciosas blancas.","8000"]]},
+ {titulo:"Carteras, bananos y neceser", intro:"Para el día a día y para salir de fiesta.", productos:[
+  ["31","Banano Gorillaz by BOBS camuflado","Camuflado gris, correa ajustable y bolsillo frontal.","12000","0"],
+  ["32","Banano beige efecto serpiente","Beige efecto serpiente con doble cierre.","13000"],
+  ["33","Banano gris","Gris con correa ajustable y bolsillo frontal.","15000"],
+  ["34","Banano Gorillaz by BOBS camel","Tela color camel, correa ajustable.","12000","0"],
+  ["35","Banano Gorillaz by BOBS gris","Tela gris, correa ajustable.","12000"],
+  ["36","Neceser iD London con estrella","Negro efecto cocodrilo con estrella rosa metalizada.","8000"],
+  ["37","Cartera de fiesta animal print","Estampado leopardo con marco metálico y cadena plateada.","15000"],
+  ["38","Cartera rígida carey","Tipo caja, diseño carey con franjas negras y cadena plateada.","15000"],
+  ["39","Cartera negra con tachas doradas","Bolso de hombro negro con tachas doradas y detalle metálico H.","20000"],
+  ["40","Cartera Humana floral con monedero","Tote con estampado floral, incluye monedero a juego y borla.","24000"],
+  ["41","Cartera negra estructurada","Cartera de mano rígida negra tipo maletín con placa dorada.","24000"],
+  ["42","Cartera metalizada bronce","Tote amplio color bronce metalizado con asas largas.","24000"],
+  ["43","Bolso negro tipo notebook","Bolso negro amplio con solapa y bolsillo frontal, cabe un notebook.","24000"],
+  ["44","Cartera negra hobo","Bolso de hombro negro, suave, con bolsillo con cierre.","24000"],
+  ["63","Porta Mat de yoga","Bolso para mat de yoga en mezclilla, estampado Om y tela mandala, cierre con cordón.","18000"]]},
+ {titulo:"Cinturones", intro:"Cuero, tachas y cristales para completar el look.", productos:[
+  ["45","Cinturón de cuero negro hombre","Cuero negro con hebilla negra mate.","12000","0"],
+  ["46","Cinturón Gorillaz by BOBS","Cinturón negro 100% cuero, marca Gorillaz by BOBS.","12000"],
+  ["47","Cinturón ancho con tachas y cristales","Cinturón negro de mujer, ancho, con tachas y cristales.","10000"],
+  ["48","Cinturón Humana tachas bronce","Cinturón negro de mujer con tachas color bronce.","10000"],
+  ["49","Cinturón Humana tachas plateadas (modelo 1)","Cinturón negro de mujer con tachas plateadas.","10000"],
+  ["50","Cinturón Humana tachas plateadas (modelo 2)","Cinturón negro de mujer con tachas plateadas.","10000"]]},
+ {titulo:"Poleras", intro:"Poleras Oakley nuevas, en su bolsa.", productos:[
+  ["51","Polera Oakley gris claro","Polera Oakley gris claro, talla XS. Nueva en bolsa.","12000"],
+  ["52","Polera Oakley gris oscuro","Polera Oakley gris oscuro, talla S. Nueva en bolsa.","12000"]]},
+ {titulo:"Sombreros", intro:"Fedoras y ala ancha para el verano.", productos:[
+  ["53","Sombrero fedora negro con cadena","Fieltro negro con cadena y piedras decorativas.","12000","0"],
+  ["54","Sombrero negro ala ancha con flecos","Paja negra de ala ancha con flecos naturales y cinta.","12000"],
+  ["55","Sombrero fedora camel","Fieltro color camel con cinta negra.","12000"]]},
+ {titulo:"Belleza y perfumería", intro:"Perfume y sets de regalo para el cabello.", productos:[
+  ["56","Perfume Escada Brisa Cubana 50 ml","Eau de toilette 50 ml, edición limitada.","20000"],
+  ["57","Set Joico K-PAK","Sets de regalo Joico K-PAK: Color Therapy y Reconstructing.","33000"]]},
+ {titulo:"Playa", intro:"Toallas, pareos y pañuelo para el verano.", productos:[
+  ["58","Toalla redonda mandala","Toalla de playa redonda blanco y negro con flecos.","8000"],
+  ["59","Toalla pareo Humana naranja","Estampado paisley naranja y mostaza, 100 x 180 cm.","24000"],
+  ["60","Toalla pareo Humana verde","Estampado floral verde agua con borlas, Summer Collection.","24000"],
+  ["62","Pañuelo Humana azul brillante","Pañuelo azul con hilo brillante y flecos, marca Humana.","8000"]]},
+ {titulo:"Artesanía", intro:"Hecho a mano.", productos:[
+  ["61","Aritos artesanales","Hechos a mano con vellón, cristales y charms. Precio por unidad.","5000"]]}
+];
+/* ======= fin de datos ======= */
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const precio=v=>v===""||v==null?'<span class="price soon">Precio pronto</span>':'<span class="price">$'+String(Math.round(Number(v))).replace(/\B(?=(\d{3})+(?!\d))/g,".")+'</span>';
+const waIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+const wa=(n,nom)=>"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Hola, me interesa el producto "+n+" - "+nom);
+
+/* guirnalda de luces y esferas colgantes */
+const LC=["#2e8b57","#e8c35a","#fff6e0","#d6283c"];
+function lights(){let d="M0 14",dots="";for(let x=0;x<=400;x+=50)d+=` Q${x+25} ${x%100?6:30} ${x+50} 14`;
+ for(let i=0;i<=40;i++){const x=i*10,t=(x%50)/50,y=14+(Math.sin(t*Math.PI)*((Math.floor(x/50)%2)?-8:16)*.55);dots+=`<circle cx="${x}" cy="${(y+4).toFixed(1)}" r="3.4" fill="${LC[i%4]}"/>`}
+ return `<svg class="lights" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="#2b1a12" stroke-width="1.2" opacity=".6"/>${dots}</svg>`}
+const hang=(x,len,r,c)=>`<line x1="${x}" y1="0" x2="${x}" y2="${len}" stroke="#e8c35a" stroke-width="1"/><circle cx="${x}" cy="${len+r}" r="${r}" fill="${c}" stroke="${c==="#fff6e0"?"#d8c7a0":"none"}"/><circle cx="${x-r*.35}" cy="${len+r*.65}" r="${r*.28}" fill="#fff" opacity=".55"/>`;
+const balls=`<svg viewBox="0 0 92 56" aria-hidden="true">${hang(10,14,7,"#fff6e0")}${hang(30,24,8,"#d9b66a")}${hang(52,12,7,"#fff6e0")}${hang(74,22,8,"#c8243a")}</svg>`;
+const L=lights();
+const cuerpo=(titulo,html)=>`<header class="band"><h2>${esc(titulo)}</h2>${balls}</header><div class="body">${html}</div><footer class="foot">Nymphe Chile · Catálogo Navideño 2026 · {{n}}</footer>`;
+const card=(sec,[n,nom,d,pr,st])=>{const u=st===""||st==null?null:Number(st),sold=u===0;
+ const tag=sold?'<span class="sello">Vendido</span>':u===1?'<span class="stk">Última unidad</span>':u>1&&u<=3?'<span class="stk few">Pocas unidades</span>':"";
+ const btn=sold?'<span class="want off" aria-disabled="true">Vendido</span>':`<a class="want" href="${wa(n,nom)}" target="_blank" rel="noopener">${waIcon}Lo quiero</a>`;
+ const img=`<img src="img/${esc(n)}.jpg" alt="${esc(nom)}${sold?" (vendido)":""}" draggable="false" loading="lazy">`;
+ const ph=sold?`<div class="ph">${img}${tag}</div>`:`<button type="button" class="ph" data-zoom="${esc(n)}" data-cap="N° ${esc(n)} · ${esc(nom)}" aria-label="Ver foto grande: ${esc(nom)}">${img}${tag}<span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>`;
+ return `<article class="card${sold?" sold":""}">${ph}<p class="no">N° ${esc(n)}</p><div><h3>${esc(nom)}</h3><p class="d">${esc(d)}</p></div><div class="buy">${precio(pr)}${btn}</div></article>`};
+/* recuadro de transferencia */
+{const b=document.getElementById("bank");const ent=Object.entries(TRANSFERENCIA);
+ b.innerHTML=MOSTRAR_DATOS?`${EJEMPLO?'<span class="ej">Datos de ejemplo</span>':""}<h3>Datos para transferir</h3><dl>${ent.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl><button type="button" id="copyBank">Copiar datos</button><p class="note">Transfiere solo cuando te confirmemos por WhatsApp que el producto está disponible.</p>`
+  :`<h3>Datos para transferir</h3><p class="wa">Te enviamos los datos de la cuenta por WhatsApp cuando confirmemos tu pedido.</p><a class="want" style="margin-top:16px" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">${waIcon}Escríbenos</a>`;
+ const c=document.getElementById("copyBank");if(c)c.onclick=()=>{const t=ent.map(([k,v])=>k+": "+v).join("\n");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{c.textContent="¡Copiado!";setTimeout(()=>c.textContent="Copiar datos",2000)},()=>{c.textContent="No se pudo copiar"})}}
+
+/* armar páginas */
+const P=[];
+P.push({red:1,html:`<div class="frame"></div>${L}<div class="cover"><img class="hadacover" src="img/hada-blanco.png" alt="Nymphe Chile"><h1>Catálogo <em>Navideño</em></h1><div class="year">2026</div><p class="cats">Lentes · Billeteras · Carteras · Cinturones<br>Sombreros · Belleza · Playa y más</p><div class="strip"><img src="img/37.jpg" alt=""><img src="img/31.jpg" alt=""><img src="img/36.jpg" alt=""></div></div>`});
+P.push({html:cuerpo("Saludo de Navidad",`<div class="txt"><img class="logoc" src="img/hada-h.png" alt="Nymphe Chile"><h3>Gracias por acompañarnos este 2026</h3><p>En <b>Nymphe Chile</b> preparamos este catálogo con regalos elegidos para estas fiestas: lentes de sol, billeteras, carteras, cinturones, sombreros, perfumería, artículos de playa y más.</p><p>Te deseamos una Navidad llena de alegría y un 2027 con muchos buenos momentos.</p><p class="sign">Con cariño,<br>Nymphe Chile</p><p class="ig">Síguenos en Instagram <b>@nymphe_chile</b> y <b>@nymphe_navidad</b></p></div>`)});
+const tocIdx=P.length;P.push(null);
+const starts=[];
+for(const s of SECCIONES){starts.push(P.length);const pr=s.productos;
+ for(let k=0;k<pr.length;k+=2){const pts=[card(s,pr[k])];pts.push(pr[k+1]?card(s,pr[k+1]):`<div class="more"><b>Más regalos</b>Sigue pasando las hojas o vuelve al índice para ver otras secciones.</div>`);
+  P.push({html:cuerpo(s.titulo,pts.join("")),img:[pr[k][0],pr[k+1]&&pr[k+1][0]]})}}
+P.push({red:1,html:`<div class="frame"></div>${L}<div class="end"><h2>¡Feliz Navidad!</h2><p class="sub">Gracias por preferir Nymphe Chile</p><div class="contact"><h3>Pedidos y consultas</h3><p>WhatsApp: +56 9 8153 4645<br>+56 9 6424 6901</p><p>Instagram: @nymphe_chile · @nymphe_navidad</p><a class="want" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, vi el catálogo navideño 2026 de Nymphe")}" target="_blank" rel="noopener">${waIcon}Escríbenos</a></div></div>`});
+if((P.length+1)%2)P.push({red:1,html:`<div class="frame"></div>${L}<div class="end"><img class="icon" src="img/hada-icono.png" alt="" style="margin-top:40px"><h2 style="margin-top:24px">Felices fiestas</h2><p class="sub">Gracias por preferir Nymphe Chile</p></div>`});
+P.push({red:1,html:`<div class="frame"></div>${L}<div class="end"><img class="icon" src="img/hada-icono.png" alt="Nymphe Chile" style="margin-top:70px"><div class="brandname">NYMPHE CHILE</div><p class="sub">@nymphe_chile · @nymphe_navidad<br>+56 9 8153 4645 · +56 9 6424 6901</p></div>`});
+P[tocIdx]={html:cuerpo("En este catálogo",`<div class="txt"><h3>Regalos de Navidad 2026</h3><ul class="toc">${SECCIONES.map((s,i)=>`<li><button type="button" data-go="${starts[i]}">${esc(s.titulo)}<span class="dots"></span><span class="n">pág. ${starts[i]+1}</span></button></li>`).join("")}</ul><div class="how"><b>¿Cómo pedir?</b> Toca <b>Lo quiero</b> y te confirmamos por WhatsApp. El pago es por transferencia.</div></div>`)};
+const N=P.length;
+
+const pageEl=(i,side)=>{if(i<0||i>=N)return"";const p=P[i];return`<div class="pg ${p.red?"red":""} side-${side}">${p.html.replace("{{n}}",i+1)}</div>`};
+
+const book=document.getElementById("book"),wrap=document.getElementById("wrap"),stage=document.getElementById("stage"),root=document.documentElement;
+const W=400,H=640;
+book.innerHTML=P.map((p,i)=>`<div class="page" data-density="hard">${pageEl(i,i%2?"l":"r")}</div>`).join("");
+let pf=null,last=-1;
+const MINW=300;
+function size(){const r=stage.getBoundingClientRect();const aw=r.width-(r.width<600?10:24),ah=r.height-12;
+ let two=innerWidth>=760&&aw/ah>1.05;let pw=Math.min(ah*W/H,two?aw/2:aw);
+ if(two&&pw<MINW){two=false;pw=Math.min(ah*W/H,aw)}
+ if(!two)pw=Math.min(pw,MINW*2-1);pw=Math.max(pw,180);
+ wrap.style.width=(two?pw*2:pw)+"px";return pw}
+function setK(){if(!pf)return;const b=pf.getBoundsRect();root.style.setProperty("--k",b.pageWidth/W);
+ const port=pf.getOrientation()==="portrait";document.body.classList.toggle("single",port);update()}
+function update(){if(!pf)return;const i=pf.getCurrentPageIndex(),port=pf.getOrientation()==="portrait";
+ let lo=i,hi=i;if(!port){if(i===0)hi=0;else{lo=i%2?i:i-1;hi=Math.min(lo+1,N-1)}}
+ document.getElementById("count").textContent=lo===hi?`Página ${lo+1} de ${N}`:`Págs. ${lo+1}–${hi+1} de ${N}`;
+ document.getElementById("prev").disabled=i<=0;document.getElementById("next").disabled=port?i>=N-1:hi>=N-1;{const sw=stage.clientWidth,ww=wrap.offsetWidth,g=Math.max(4,(sw-ww)/2-(innerWidth>760?84:52));document.getElementById("sprev").style.left=g+"px";document.getElementById("snext").style.right=g+"px"}document.getElementById("sprev").disabled=i<=0;document.getElementById("snext").disabled=port?i>=N-1:hi>=N-1;
+ const pw=pf.getBoundsRect().pageWidth;wrap.style.transform=port?"":lo===hi&&i===0?`translateX(${-pw/2}px)`:lo===hi?`translateX(${pw/2}px)`:"";}
+function init(){const pw=size();
+ pf=new St.PageFlip(book,{width:W,height:H,size:"stretch",minWidth:MINW,maxWidth:2000,minHeight:320,maxHeight:3200,showCover:true,usePortrait:true,autoSize:true,maxShadowOpacity:.3,mobileScrollSupport:true,flippingTime:700,showPageCorners:true,swipeDistance:25});
+ pf.loadFromHTML(book.querySelectorAll(".page"));
+ pf.on("flip",()=>{hideHint();update()});pf.on("changeOrientation",setK);pf.on("changeState",e=>{if(e.data==="user_fold"||e.data==="flipping")hideHint()});
+ setK()}
+document.getElementById("prev").onclick=document.getElementById("sprev").onclick=()=>pf&&pf.flipPrev();
+document.getElementById("next").onclick=document.getElementById("snext").onclick=()=>pf&&pf.flipNext();
+addEventListener("resize",()=>setTimeout(update,250));
+document.getElementById("toIndex").onclick=()=>pf&&pf.flip(tocIdx);
+addEventListener("keydown",e=>{if(!lb.hidden){if(e.key==="Escape")closeLb();return}if(!pf)return;{const r=stage.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return}if(e.key==="ArrowRight")pf.flipNext();if(e.key==="ArrowLeft")pf.flipPrev()});
+document.addEventListener("click",e=>{const a=e.target.closest("a.want");if(!a)return;
+ const card=a.closest(".card"),nom=card?(card.querySelector(".no").textContent+" "+card.querySelector("h3").textContent):"Escríbenos (contraportada)";
+ try{if(GOATCOUNTER&&window.goatcounter&&goatcounter.count)goatcounter.count({path:"lo-quiero/"+nom.replace(/\s+/g,"-"),title:"Lo quiero: "+nom,event:true})}catch(_){}
+ let t="";try{t=decodeURIComponent((a.href.split("text=")[1]||""))}catch(_){}
+ const d=new Date().toLocaleString("es-CL",{timeZone:"America/Santiago"});
+ const msg="🎄 Catálogo Nymphe: alguien tocó \""+a.textContent.trim()+"\"\n"+t.replace(/^Hola, /,"")+"\n"+d+(innerWidth<600?" · celular":" · computador");
+ if(AVISO_NTFY)try{fetch("https://ntfy.sh/"+AVISO_NTFY+"?title="+encodeURIComponent("Lo quiero: "+nom),{method:"POST",body:msg,keepalive:true}).catch(()=>{})}catch(_){}
+ if(!AVISO_TEL||!AVISO_KEY)return;
+ try{fetch("https://api.callmebot.com/whatsapp.php?phone="+AVISO_TEL+"&apikey="+encodeURIComponent(AVISO_KEY)+"&text="+encodeURIComponent(msg),{mode:"no-cors",keepalive:true}).catch(()=>{})}catch(_){}
+},true);
+book.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b&&pf){pf.flip(+b.dataset.go);return}const z=e.target.closest("[data-zoom]");if(z)openLb(z)});
+/* foto ampliada: pellizco, doble toque, rueda y arrastre */
+const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");let zs=1,zx=0,zy=0,opener=null;
+const pts=new Map();let pinch=null,pan=null,lastTap=0,downAt=null;
+function zApply(){const r=lbi.getBoundingClientRect(),w=r.width/zs,h=r.height/zs,mx=Math.max(0,(w*zs-innerWidth)/2+40),my=Math.max(0,(h*zs-innerHeight)/2+40);
+ if(zs<=1){zs=1;zx=0;zy=0}else{zx=Math.max(-mx,Math.min(mx,zx));zy=Math.max(-my,Math.min(my,zy))}lbi.style.transform=`translate(${zx}px,${zy}px) scale(${zs})`}
+function zoomAt(ns,cx,cy){ns=Math.max(1,Math.min(5,ns));const px=cx-innerWidth/2,py=cy-innerHeight/2;zx=px-(px-zx)*ns/zs;zy=py-(py-zy)*ns/zs;zs=ns;zApply()}
+function openLb(btn){opener=btn;zs=1;zx=0;zy=0;lbi.style.transform="";lbi.src=btn.querySelector("img").src;lbi.alt=btn.querySelector("img").alt;lbc.textContent=btn.dataset.cap+" · pellizca o toca dos veces para acercar";
+ const big=new Image();big.onload=()=>{if(!lb.hidden&&lbi.alt===big.dataset.alt)lbi.src=big.src};big.dataset.alt=lbi.alt;big.src="img/z/"+btn.dataset.zoom+".jpg";lb.hidden=false;document.getElementById("lbx").focus()}
+function closeLb(){lb.hidden=true;pts.clear();pinch=pan=null;if(opener)opener.focus()}
+document.getElementById("lbx").onclick=closeLb;
+lb.addEventListener("pointerdown",e=>{if(e.target.id==="lbx")return;lb.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:zs};pan=null}else if(pts.size===1){pan={x:e.clientX,y:e.clientY,zx,zy};downAt={x:e.clientX,y:e.clientY,t:Date.now()}}});
+lb.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pinch&&pts.size>=2){const[a,b]=[...pts.values()];zoomAt(pinch.s*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2)}
+ else if(pan&&zs>1){zx=pan.zx+e.clientX-pan.x;zy=pan.zy+e.clientY-pan.y;zApply()}});
+function lbUp(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size<2)pinch=null;
+ if(pts.size===0&&downAt&&Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)<10&&Date.now()-downAt.t<300){const now=Date.now();
+  if(now-lastTap<320){zoomAt(zs>1.2?1:2.5,e.clientX,e.clientY);lastTap=0}else{lastTap=now;const onImg=e.target===lbi;setTimeout(()=>{if(lastTap===now&&!onImg&&zs===1)closeLb()},330)}}
+ if(pts.size===0){pan=null;downAt=null}else{const[a]=[...pts.values()];pan={x:a.x,y:a.y,zx,zy}}}
+lb.addEventListener("pointerup",lbUp);lb.addEventListener("pointercancel",lbUp);
+lb.addEventListener("wheel",e=>{e.preventDefault();zoomAt(zs*Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
+document.getElementById("heroLights").outerHTML=L;
+document.getElementById("chips").innerHTML=SECCIONES.map((x,i)=>`<button type="button" data-sec="${i}">${esc(x.titulo)}<small>${x.productos.length}</small></button>`).join("");
+document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(!b)return;document.getElementById("catalogo").scrollIntoView({behavior:"smooth"});if(pf)setTimeout(()=>pf.flip(starts[+b.dataset.sec]),450)});
+const hint=document.getElementById("hint");let hid=false;function hideHint(){if(!hid){hid=true;hint.style.opacity=0}}setTimeout(hideHint,7000);
+let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{size();if(pf){pf.update();setK()}},120)}).observe(stage);
+if(window.St&&St.PageFlip)init();else document.getElementById("count").textContent="No se pudo cargar el catálogo";
+}
+</script>
+</body>
+</html>
