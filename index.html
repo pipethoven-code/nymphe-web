@@ -59,6 +59,12 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Jost,syste
 .card h3{margin:2px 0 4px;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:17.5px;line-height:1.2;color:var(--redt);text-wrap:balance}
 .card .d{margin:0;font-size:13.5px;line-height:1.38;color:#4a433c}
 .card .buy{grid-column:1/3;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card.doble{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto auto;row-gap:6px}
+.card.doble .phs{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:0}
+.card.doble .ph{grid-row:auto;width:100%;height:100%;min-height:0;border-radius:10px;overflow:hidden;background:#f4ede3}
+.card.doble .ph{background:rgb(243,237,228)}.card.doble .ph img{object-fit:contain}
+.card.doble .et{position:absolute;left:6px;top:6px;background:rgba(255,255,255,.9);color:var(--redt);font-size:11.5px;font-weight:500;padding:2px 8px;border-radius:99px}
+.card.doble .buy{grid-column:1}
 .more{flex:1;border:1.5px dashed rgba(184,145,63,.6);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--soft);font-size:14px;padding:18px}
 .more b{font-family:Lora,Georgia,serif;font-size:20px;color:var(--redt);font-weight:600;margin-bottom:4px}
 .zi{width:30px;height:30px;right:6px;bottom:6px}
@@ -330,9 +336,10 @@ const SECCIONES = [
   ["48","Cinturón Humana tachas bronce","Cinturón negro de mujer con tachas color bronce.","10000","0"],
   ["49","Cinturón Humana tachas plateadas (modelo 1)","Cinturón negro de mujer con tachas plateadas.","10000"],
   ["50","Cinturón Humana tachas plateadas (modelo 2)","Cinturón negro de mujer con tachas plateadas.","10000"]]},
- {titulo:"Poleras", intro:"Poleras Oakley nuevas, en su bolsa.", productos:[
+ {titulo:"Poleras", intro:"Poleras Oakley nuevas y polera Jamiroquai.", productos:[
   ["51","Polera Oakley gris claro","Polera Oakley gris claro, talla XS. Nueva en bolsa.","12000"],
-  ["52","Polera Oakley gris oscuro","Polera Oakley gris oscuro, talla S. Nueva en bolsa.","12000"]]},
+  ["52","Polera Oakley gris oscuro","Polera Oakley gris oscuro, talla S. Nueva en bolsa.","12000"],
+  ["64","Polera Jamiroquai","Polera azul marino con estampado Jamiroquai adelante y atrás. Precio por polera.","15000"]]},
  {titulo:"Sombreros", intro:"Fedoras y ala ancha para el verano.", productos:[
   ["53","Sombrero fedora negro con cadena","Fieltro negro con cadena y piedras decorativas.","12000","0"],
   ["54","Sombrero negro ala ancha con flecos","Paja negra de ala ancha con flecos naturales y cinta.","12000"],
@@ -348,6 +355,8 @@ const SECCIONES = [
  {titulo:"Artesanía", intro:"Hecho a mano.", productos:[
   ["61","Aritos artesanales","Hechos a mano con vellón, cristales y charms. Precio por unidad.","5000"]]}
 ];
+/* productos con dos fotos (ocupan una hoja completa): número: [[foto, etiqueta], ...] */
+const DOBLE={"64":[["64","Frente"],["64b","Espalda"]]};
 /* ======= fin de datos ======= */
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -369,6 +378,8 @@ const card=(sec,[n,nom,d,pr,st])=>{const u=st===""||st==null?null:Number(st),sol
  const btn=sold?'<span class="want off" aria-disabled="true">Vendido</span>':`<a class="want" href="${wa(n,nom)}" target="_blank" rel="noopener">${waIcon}Lo quiero</a>`;
  const img=`<img src="img/${esc(n)}.jpg" alt="${esc(nom)}${sold?" (vendido)":""}" draggable="false" loading="lazy">`;
  const ph=sold?`<div class="ph">${img}${tag}</div>`:`<button type="button" class="ph" data-zoom="${esc(n)}" data-cap="N° ${esc(n)} · ${esc(nom)}" aria-label="Ver foto grande: ${esc(nom)}">${img}${tag}<span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>`;
+ if(DOBLE[n]&&!sold){const fs=DOBLE[n].map(([f,et])=>`<button type="button" class="ph" data-zoom="${esc(f)}" data-cap="N° ${esc(n)} · ${esc(nom)} · ${esc(et)}" aria-label="Ver foto grande: ${esc(nom)}, ${esc(et)}"><img src="img/${esc(f)}.jpg" alt="${esc(nom)}, ${esc(et)}" draggable="false" loading="lazy"><span class="et">${esc(et)}</span><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>`).join("");
+  return `<article class="card doble"><div class="phs">${fs}</div><p class="no">N° ${esc(n)}</p><div><h3>${esc(nom)}</h3><p class="d">${esc(d)}</p></div><div class="buy">${precio(pr)}${btn}</div></article>`}
  return `<article class="card${sold?" sold":""}">${ph}<p class="no">N° ${esc(n)}</p><div><h3>${esc(nom)}</h3><p class="d">${esc(d)}</p></div><div class="buy">${precio(pr)}${btn}</div></article>`};
 /* recuadro de transferencia */
 {const b=document.getElementById("bank");const ent=Object.entries(TRANSFERENCIA);
@@ -383,8 +394,10 @@ P.push({html:cuerpo("Saludo de Navidad",`<div class="txt"><img class="logoc" src
 const tocIdx=P.length;P.push(null);
 const starts=[];
 for(const s of SECCIONES){starts.push(P.length);const pr=s.productos;
- for(let k=0;k<pr.length;k+=2){const pts=[card(s,pr[k])];pts.push(pr[k+1]?card(s,pr[k+1]):`<div class="more"><b>Más regalos</b>Sigue pasando las hojas o vuelve al índice para ver otras secciones.</div>`);
-  P.push({html:cuerpo(s.titulo,pts.join("")),img:[pr[k][0],pr[k+1]&&pr[k+1][0]]})}}
+ const solo=x=>DOBLE[x[0]]&&x[4]!=="0";
+ for(let k=0;k<pr.length;){if(solo(pr[k])){P.push({html:cuerpo(s.titulo,card(s,pr[k]))});k++;continue}
+  const two=pr[k+1]&&!solo(pr[k+1]);const pts=[card(s,pr[k])];pts.push(two?card(s,pr[k+1]):`<div class="more"><b>Más regalos</b>Sigue pasando las hojas o vuelve al índice para ver otras secciones.</div>`);
+  P.push({html:cuerpo(s.titulo,pts.join("")),img:[pr[k][0],two&&pr[k+1][0]]});k+=two?2:1}}
 P.push({red:1,html:`<div class="frame"></div>${L}<div class="end"><h2>¡Feliz Navidad!</h2><p class="sub">Gracias por preferir Nymphe Chile</p><div class="contact"><h3>Pedidos y consultas</h3><p>WhatsApp: +56 9 8153 4645<br>+56 9 6424 6901</p><p>Instagram: @nymphe_chile · @nymphe_navidad</p><a class="want" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, vi el catálogo navideño 2026 de Nymphe")}" target="_blank" rel="noopener">${waIcon}Escríbenos</a></div></div>`});
 if((P.length+1)%2)P.push({red:1,html:`<div class="frame"></div>${L}<div class="end"><img class="icon" src="img/hada-icono.png" alt="" style="margin-top:40px"><h2 style="margin-top:24px">Felices fiestas</h2><p class="sub">Gracias por preferir Nymphe Chile</p></div>`});
 P.push({red:1,html:`<div class="frame"></div>${L}<div class="end"><img class="icon" src="img/hada-icono.png" alt="Nymphe Chile" style="margin-top:70px"><div class="brandname">NYMPHE CHILE</div><p class="sub">@nymphe_chile · @nymphe_navidad<br>+56 9 8153 4645 · +56 9 6424 6901</p></div>`});
