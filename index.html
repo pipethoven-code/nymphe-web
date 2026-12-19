@@ -327,8 +327,7 @@ const SECCIONES = [
   ["41","Cartera negra estructurada","Cartera de mano rígida negra tipo maletín con placa dorada.","24000"],
   ["42","Cartera metalizada bronce","Tote amplio color bronce metalizado con asas largas.","24000"],
   ["43","Bolso negro tipo notebook","Bolso negro amplio con solapa y bolsillo frontal, cabe un notebook.","24000"],
-  ["44","Cartera negra hobo","Bolso de hombro negro, suave, con bolsillo con cierre.","24000"],
-  ["63","Porta Mat de yoga","Bolso para mat de yoga en mezclilla, estampado Om y tela mandala, cierre con cordón.","18000"]]},
+  ["44","Cartera negra hobo","Bolso de hombro negro, suave, con bolsillo con cierre.","24000"]]},
  {titulo:"Cinturones", intro:"Cuero, tachas y cristales para completar el look.", productos:[
   ["45","Cinturón de cuero negro hombre","Cuero negro con hebilla negra mate.","12000","0"],
   ["46","Cinturón Gorillaz by BOBS","Cinturón negro 100% cuero, marca Gorillaz by BOBS.","12000"],
@@ -339,24 +338,29 @@ const SECCIONES = [
  {titulo:"Poleras", intro:"Poleras Oakley nuevas y polera Jamiroquai.", productos:[
   ["51","Polera Oakley gris claro","Polera Oakley gris claro, talla XS. Nueva en bolsa.","12000"],
   ["52","Polera Oakley gris oscuro","Polera Oakley gris oscuro, talla S. Nueva en bolsa.","12000"],
-  ["64","Polera Jamiroquai","Polera azul marino con estampado Jamiroquai adelante y atrás. Precio por polera.","15000"]]},
+  ["53","Polera Jamiroquai","Polera azul marino con estampado Jamiroquai adelante y atrás. Precio por polera.","15000"]]},
+ {titulo:"Yoga", intro:"Para tu práctica: porta mat, calcetines antideslizantes y guantes.", productos:[
+  ["54","Porta Mat de yoga","Bolso para mat de yoga en mezclilla, estampado Om y tela mandala, cierre con cordón.","18000"],
+  ["55","Calcetines antideslizantes de yoga tipo bailarina","Calcetines de yoga antideslizantes, modelo bailarina con elástico cruzado. Colores negro o rosado.","5000"],
+  ["56","Calcetines antideslizantes de yoga con dedos","Calcetines de yoga antideslizantes con cinco dedos, color verde.","5000"],
+  ["57","Guantes Torpedo Performance","Guantes de entrenamiento sin dedos, palma acolchada con gel, talla L.","10000"]]},
  {titulo:"Sombreros", intro:"Fedoras y ala ancha para el verano.", productos:[
-  ["53","Sombrero fedora negro con cadena","Fieltro negro con cadena y piedras decorativas.","12000","0"],
-  ["54","Sombrero negro ala ancha con flecos","Paja negra de ala ancha con flecos naturales y cinta.","12000"],
-  ["55","Sombrero fedora camel","Fieltro color camel con cinta negra.","12000"]]},
+  ["58","Sombrero fedora negro con cadena","Fieltro negro con cadena y piedras decorativas.","12000","0"],
+  ["59","Sombrero negro ala ancha con flecos","Paja negra de ala ancha con flecos naturales y cinta.","12000"],
+  ["60","Sombrero fedora camel","Fieltro color camel con cinta negra.","12000"]]},
  {titulo:"Belleza y perfumería", intro:"Perfume y sets de regalo para el cabello.", productos:[
-  ["56","Perfume Escada Brisa Cubana 50 ml","Eau de toilette 50 ml, edición limitada.","20000"],
-  ["57","Set Joico K-PAK","Sets de regalo Joico K-PAK: Color Therapy y Reconstructing.","33000"]]},
+  ["61","Perfume Escada Brisa Cubana 50 ml","Eau de toilette 50 ml, edición limitada.","20000"],
+  ["62","Set Joico K-PAK","Sets de regalo Joico K-PAK: Color Therapy y Reconstructing.","33000"]]},
  {titulo:"Playa", intro:"Toallas, pareos y pañuelo para el verano.", productos:[
-  ["58","Toalla redonda mandala","Toalla de playa redonda blanco y negro con flecos.","8000"],
-  ["59","Toalla pareo Humana naranja","Estampado paisley naranja y mostaza, 100 x 180 cm.","24000"],
-  ["60","Toalla pareo Humana verde","Estampado floral verde agua con borlas, Summer Collection.","24000"],
-  ["62","Pañuelo Humana azul brillante","Pañuelo azul con hilo brillante y flecos, marca Humana.","8000"]]},
+  ["63","Toalla redonda mandala","Toalla de playa redonda blanco y negro con flecos.","8000"],
+  ["64","Toalla pareo Humana naranja","Estampado paisley naranja y mostaza, 100 x 180 cm.","24000"],
+  ["65","Toalla pareo Humana verde","Estampado floral verde agua con borlas, Summer Collection.","24000"],
+  ["66","Pañuelo Humana azul brillante","Pañuelo azul con hilo brillante y flecos, marca Humana.","8000"]]},
  {titulo:"Artesanía", intro:"Hecho a mano.", productos:[
-  ["61","Aritos artesanales","Hechos a mano con vellón, cristales y charms. Precio por unidad.","5000"]]}
+  ["67","Aritos artesanales","Hechos a mano con vellón, cristales y charms. Precio por unidad.","5000"]]}
 ];
 /* productos con dos fotos (ocupan una hoja completa): número: [[foto, etiqueta], ...] */
-const DOBLE={"64":[["64","Frente"],["64b","Espalda"]]};
+const DOBLE={"53":[["53","Frente"],["53b","Espalda"]]};
 /* ======= fin de datos ======= */
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -389,7 +393,7 @@ const card=(sec,[n,nom,d,pr,st])=>{const u=st===""||st==null?null:Number(st),sol
 
 /* armar páginas */
 const P=[];
-P.push({red:1,html:`<div class="frame"></div>${L}<div class="cover"><img class="hadacover" src="img/hada-blanco.png" alt="Nymphe Chile"><h1>Catálogo <em>Navideño</em></h1><div class="year">2026</div><p class="cats">Lentes · Billeteras · Carteras · Cinturones<br>Sombreros · Belleza · Playa y más</p><div class="strip"><img src="img/37.jpg" alt=""><img src="img/31.jpg" alt=""><img src="img/36.jpg" alt=""></div></div>`});
+P.push({red:1,html:`<div class="frame"></div>${L}<div class="cover"><img class="hadacover" src="img/hada-blanco.png" alt="Nymphe Chile"><h1>Catálogo <em>Navideño</em></h1><div class="year">2026</div><p class="cats">Lentes · Billeteras · Carteras · Cinturones<br>Sombreros · Yoga · Belleza · Playa y más</p><div class="strip"><img src="img/37.jpg" alt=""><img src="img/31.jpg" alt=""><img src="img/36.jpg" alt=""></div></div>`});
 P.push({html:cuerpo("Saludo de Navidad",`<div class="txt"><img class="logoc" src="img/hada-h.png" alt="Nymphe Chile"><h3>Gracias por acompañarnos este 2026</h3><p>En <b>Nymphe Chile</b> preparamos este catálogo con regalos elegidos para estas fiestas: lentes de sol, billeteras, carteras, cinturones, sombreros, perfumería, artículos de playa y más.</p><p>Te deseamos una Navidad llena de alegría y un 2027 con muchos buenos momentos.</p><p class="sign">Con cariño,<br>Nymphe Chile</p><p class="ig">Síguenos en Instagram <b>@nymphe_chile</b> y <b>@nymphe_navidad</b></p></div>`)});
 const tocIdx=P.length;P.push(null);
 const starts=[];
